@@ -135,10 +135,10 @@ Where the hours go in a median week (`benchmarks/prep_steps.py`, same per-step m
 
 | Task | Minutes per week |
 |---|---|
-| Open, check, convert and append the daily files | 350 |
-| Log land-cover changes over 100 ha | 164 |
-| Weekly summary, map layers, dashboard and forecast | 85 |
-| Review sudden changes (shocks) | 10 |
+| Daily files (open, check, convert, append 35 files) | 350 |
+| Land-change log (area shifts over 100 ha) | 164 |
+| Weekly reports (summary, map layers, dashboard, forecast) | 85 |
+| Shock review (sudden changes) | 10 |
 
 Handling the 35 daily files is 350 of the 609 minutes, more than half the week; logging land changes is the next largest share.
 

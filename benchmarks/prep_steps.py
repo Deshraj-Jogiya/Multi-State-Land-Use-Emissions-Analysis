@@ -17,13 +17,15 @@ PER_FILE = sum(MANUAL_MINUTES[k] for k in ("open_file", "check_file", "convert_f
 
 
 def main() -> pd.DataFrame:
+    # Task names are short so they fit a chart label: daily files = open, check, convert and append each state's daily file;
+    # land-change log = record each area shift over 100 ha; weekly reports = summary table, map layers, dashboard and forecast.
     weeks = pd.read_csv(os.path.join(BASE, "exports", "prep_hours.csv"))
     tasks = {
-        "Open, check, convert and append the daily files": weeks["files"] * PER_FILE,
-        "Log land-cover changes over 100 ha": weeks["land_changes"] * MANUAL_MINUTES["log_change"],
-        "Weekly summary, map layers, dashboard and forecast": pd.Series(sum(MANUAL_MINUTES[k] for k in WEEKLY_TASKS), index=weeks.index),
-        "Review sudden changes (shocks)": weeks["shocks"] * MANUAL_MINUTES["review_shock"],
-        "Fix rows a check rejected": weeks["rows_fixed"] * MANUAL_MINUTES["fix_row"],
+        "Daily files": weeks["files"] * PER_FILE,
+        "Land-change log": weeks["land_changes"] * MANUAL_MINUTES["log_change"],
+        "Weekly reports": pd.Series(sum(MANUAL_MINUTES[k] for k in WEEKLY_TASKS), index=weeks.index),
+        "Shock review": weeks["shocks"] * MANUAL_MINUTES["review_shock"],
+        "Row fixes": weeks["rows_fixed"] * MANUAL_MINUTES["fix_row"],
     }
     out = pd.DataFrame([{"task": name, "minutes_per_week": int(minutes.median())} for name, minutes in tasks.items()])
     out = out[out["minutes_per_week"] > 0].sort_values("minutes_per_week", ascending=False)

@@ -1,5 +1,5 @@
 task,minutes_per_week
-"Open, check, convert and append the daily files",350
-Log land-cover changes over 100 ha,164
-"Weekly summary, map layers, dashboard and forecast",85
-Review sudden changes (shocks),10
+Daily files,350
+Land-change log,164
+Weekly reports,85
+Shock review,10
