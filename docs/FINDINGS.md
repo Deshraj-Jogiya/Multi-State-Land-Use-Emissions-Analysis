@@ -101,6 +101,30 @@ shocks stand far above the noise.
 
 **Source:** `outputs/geo/shock_events.geojson` (53 features), `outputs/geo/state_emissions.geojson` (`shocks` per state), `README.md`.
 
+## How small a shock does the detector still catch?
+
+**Test.** `benchmarks/shock_sensitivity.py` builds the same 5,350 simulated daily records (same generator and seed), replaces the
+generator's own shocks with the mean of the neighbouring days, then injects 100 shocks of one size at a time on random days and runs
+the pipeline's detector (6 robust standard deviations from the centred 7-day median). The series' own day-to-day noise is about 0.1%.
+
+| Shock size | Shocks caught (of 100) | False alarms on other days |
+|---|---|---|
+| 0.25% | 1 | 2 |
+| 0.5% | 49 | 2 |
+| 0.75% | 96 | 2 |
+| 1% | 100 | 2 |
+| 2% | 100 | 2 |
+| 5% | 100 | 2 |
+
+**What it shows.** The detector finds every shock of 1% or more, 96 of 100 at 0.75%, and about half at 0.5%; below that a shock is
+lost in the daily noise. The generator's shocks are 2% to 8%, so the 53-of-53 result above is well inside what the detector can see.
+The same 2 days are flagged in every run on the cleaned series, so the false-alarm count does not grow as shocks get smaller.
+
+**Decision.** The 6-deviation threshold stays. A real land-change that matters (a wildfire, a new development) is far above 1% of
+a land type's area in a day; catching 0.5% shifts would mean flagging normal noise.
+
+**Source.** `exports/shock_sensitivity.csv` (all eight sizes), `benchmarks/shock_sensitivity.py`, `tests/test_shock_sensitivity.py`.
+
 ## Does the pipeline's yearly estimate agree with EPA's 2022 inventory?
 
 **How it was tested:** each state's pipeline estimate (area x the state's own EPA emission factor) is compared with EPA's 2022 net
