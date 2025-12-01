@@ -131,8 +131,19 @@ weekly outputs) and costed at the fixed per-step minutes in `MANUAL_MINUTES` (`b
 | Lowest and highest week (`exports/prep_hours.csv`) | 9.78 and 10.85 hours |
 | Pipeline run per week | about a second |
 
+Where the hours go in a median week (`benchmarks/prep_steps.py`, same per-step minutes):
+
+| Task | Minutes per week |
+|---|---|
+| Open, check, convert and append the daily files | 350 |
+| Log land-cover changes over 100 ha | 164 |
+| Weekly summary, map layers, dashboard and forecast | 85 |
+| Review sudden changes (shocks) | 10 |
+
+Handling the 35 daily files is 350 of the 609 minutes, more than half the week; logging land changes is the next largest share.
+
 **Decision:** the weekly preparation runs as the pipeline; the estimate is labelled as costed from fixed per-step minutes.
 
 **Skills shown:** Python benchmarking, ETL step accounting, SQLite.
 
-**Source:** `exports/prep_hours.csv`, `benchmarks/prep_hours.py`, `README.md`.
+**Source:** `exports/prep_steps.csv`, `exports/prep_hours.csv`, `benchmarks/prep_hours.py`, `benchmarks/prep_steps.py`, `README.md`.
